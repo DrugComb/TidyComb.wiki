@@ -17,12 +17,13 @@ Information about the drug response detection assay.
 * **assay_id**: The unique identifier for assays in [DrugComb](https://drugcomb.fimm.fi) database.
 * **assay_type**: The assay type of drug response detection experiment. (e.g., cell viability)
 * **plate_format**: The plate format used in drug screen experiment.
+* **cell_per_well**: The number of cells put in each well.
 * **detection_technology**: The technology used in experiment to detect drug response.(e.g., CellTiter-Glo)
 * **negative_control**: The compound used as negative control in the assay. (e.g., DMSO)
-* **negative_control_conc**: The concentration of negative control assay.
+* **negative_control_conc**: The concentration of negative control used in the assay.
 * **positive_control**: The compound used as positive control in the assay. 
 * **positive_control_conc**: The concentration of positive control used in the assay.
-* **time_h**: Thetime from adding drugs to the response detecting measured by hour.
+* **time_h**: The time from adding drugs to the response detecting measured by hour.
 
 # 3. cell_line
 Information about the cell lines used for drug response detection. (Data source: [Cellosaurus](https://web.expasy.org/cellosaurus/))
@@ -60,7 +61,6 @@ Information about drugs archived in the database. (Data source: [PubChem](https:
 * **cid_m**: The unique identifier for merged compounds in [Stitch](http://stitch.embl.de/) database.
 * **cid_s**: The unique identifier for individual compounds in [Stitch](http://stitch.embl.de/) database.
 * **stitch_name**: The drug name for compounds used in 
-* **cid_s**: The unique identifier for individual compounds in [Stitch](http://stitch.embl.de/) database.
 * **drugbank_id**: The unique identifier for compounds in [DrugBank](https://www.drugbank.ca/)
 * **kegg_id**: The unique identifier for compounds in [KEGG](https://www.genome.jp/kegg/) database.
 
@@ -80,22 +80,24 @@ Information about the drug response data.
 Summary data about the drug combination response.
 
 * **block_id**: The unique identifier for drug combination blocks in [DrugComb](https://drugcomb.fimm.fi) database.
-* **ic50_row**: The IC50 of the drug added in the row of combination block.
-* **ic50_col**: The IC50 of the drug added in the column of combination block.
-* **css**: The integrated CSS of the two drugs added in the combination block.
-* **dss_row**: The DSS(drug sensitivity scoring) of the drug added in the row of combination block.
-* **dss_col**: The DSS(drug sensitivity scoring) of the drug added in the column of combination block.
-* **css_row**: The CSS of the drug added in the row of combination block. (The IC50 of drug added in the column is used in calculation)
-* **css_col**: The CSS of the drug added in the column of combination block. (The IC50 of drug added in the row is used in calculation)
+* **drug_row_id**: The DrugComb ID for the drug added along the row of combination response matrix. It links to "id" column in "drug" table.
+* **drug_col_id**: The DrugComb ID for the drug added along the columns of combination response matrix. It links to "id" column in "drug" table.
+* **cell_line_id**: The DrugComb ID for the cell line tested in the combination block. It links to "id" column in "cell_line" table.
+* **conc_r_unit**: The unit used to measure the concentration of drug added in the row of combination block. 
+* **conc_c_unit**: The unit used to measure the concentration of drug added in the column of combination block. 
 * **synergy_zip**: The **average** ZIP synergy score of the combinations within a block.
 * **synergy_bliss**: The **average** Bliss synergy score of the combinations within a block.
 * **synergy_loewe**: The **average** Loewe synergy score of  the combinations within a block.
 * **synergy_hsa**: The **average** HSA synergy score of  the combinations within a block.
-* **drug_row_id**: The *drug_id* of the drug added in the row of combination block.
-* **drug_col_id**: The *drug_id* of the drug added in the column of combination block.
-* **cell_line_id**: DrugComb's cell line identifier, a non-zero integer for a unique _cell line_ archived in database.
-* **conc_r_unit**: The unit used to measure the concentration of drug added in the row of combination block. 
-* **conc_c_unit**: The unit used to measure the concentration of drug added in the column of combination block. 
+* **ic50_row**: The relative IC50 of the drug added in the row of combination block.
+* **ic50_col**: The relative IC50 of the drug added in the column of combination block.
+* **ri_row**: The RI(relative inhibition) score of the drug added in the row of combination block.
+* **ri_col**: The RI(relative inhibition) score of the drug added in the column of combination block.
+* **css_row**: The CSS of the drug added in the row of combination block. (The IC50 of drug added in the column is used in calculation)
+* **css_col**: The CSS of the drug added in the column of combination block. (The IC50 of drug added in the row is used in calculation)
+* **S**: The synergy score calculated from CSS.
+* **quality**: The quality of original data. If **not all** percentage inhibition values in the block range from -200 to 200, this column should be set as "bad".
+* **css_ri**: The integrated CSS of the two drugs added in the combination block.
 
 # 9. curve
 Data about the fitted drug response curve.
@@ -105,9 +107,9 @@ Data about the fitted drug response curve.
 * **c**: The value of coefficient **c** from fitted model.
 * **d**: The value of coefficient **d** from fitted model.
 * **e**: The value of coefficient **e** from fitted model.
-* **model**: The model which was used to fit the dose-response curve.
-* **drug_row_id**: The *drug_id* of the drug added in the row of combination block.
-* **drug_col_id**: The *drug_id* of the drug added in the column of combination block.
+* **model**: The model which was used to fit the dose-response curve. ("L.4" or "LL.4")
+* **drug_row_id**: The DrugComb ID for the drug added along the row of combination response matrix. It links to "id" column in "drug" table.
+* **drug_col_id**: The DrugComb ID for the drug added along the columns of combination response matrix. It links to "id" column in "drug" table.
 
 # 10. surface
 * **conc_c**: Concentration of the drug added in the _rows_ of combination block.
