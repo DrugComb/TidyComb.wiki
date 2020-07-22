@@ -96,7 +96,7 @@ Summary data about the drug combination response.
 * **css_row**: The CSS of the drug added in the row of combination block. (The IC50 of drug added in the column is used in calculation)
 * **css_col**: The CSS of the drug added in the column of combination block. (The IC50 of drug added in the row is used in calculation)
 * **S**: The synergy score calculated from CSS.
-* **quality**: The quality of original data. If **not all** percentage inhibition values in the block range from -200 to 200, this column should be set as "bad".
+* **quality**: The quality of original data. If **not all** percentage inhibition values in the block range from -200 to 200, this column should be set as "bad". Otherwise, it should be empty or "NA".
 * **css_ri**: The integrated CSS of the two drugs added in the combination block.
 
 # 9. curve
