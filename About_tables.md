@@ -15,11 +15,11 @@ Information about the data sources (publications or databases).
 Information about the drug response detection assay.
 
 * **assay_id**: The unique identifier for assays in [DrugComb](https://drugcomb.fimm.fi) database.
-* **assay_type**: The assay type of drug response detection experiment. (e.g., cell viability)
-* **plate_format**: The plate format used in drug screen experiment.
+* **assay_type**: The assay type of drug response detection experiment. (e.g. cell viability, caspase)
+* **plate_format**: The plate format (number of wells per plate) used in drug screen experiment. (e.g. 384, 1536)
 * **cell_per_well**: The number of cells put in each well.
-* **detection_technology**: The technology used in experiment to detect drug response.(e.g., CellTiter-Glo)
-* **negative_control**: The compound used as negative control in the assay. (e.g., DMSO)
+* **detection_technology**: The technology used in experiment to detect drug response. (e.g. CellTiter-Glo, PrestoBlue, Caspase Glow)
+* **negative_control**: The compound used as negative control in the assay. (e.g. DMSO)
 * **negative_control_conc**: The concentration of negative control used in the assay.
 * **positive_control**: The compound used as positive control in the assay. 
 * **positive_control_conc**: The concentration of positive control used in the assay.
